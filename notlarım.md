@@ -2,9 +2,9 @@
 
 https://www.postgresql.org/download/ adresinden postgresql indirilir ve kurulur. mekansal veri tabanı işlemleri için postgis eklentisi kurulumu yapılır.
 
-#qgis kurulumu
+# qgis kurulumu
 
-#dbeaver kurulumu
+# dbeaver kurulumu
 
 # raster2psql  ile Nasıl raster veri import edilir?
 
@@ -15,15 +15,18 @@ raster2psql in bulunduğu dizinde cmd çalıştırılır  (detaylı dökümantas
 komutu çalıştırılır.
 
 
-#ogr2ogr ile Nasıl vektör veriler import edilir?
+# ogr2ogr ile Nasıl vektör veriler import edilir?
 
 detaylı dökümantasyon için : https://gdal.org/programs/ogr2ogr.html
 
 ogr2ogr -f "PostgreSQL" PG:"host=localhost user=user_1 password=***** dbname=postgres" world_boundaries.shp
 
 
-create table grid1m as (SELECT (ST_SquareGrid(1, ST_Transform(geom,5254))).*
-FROM beyoglu  )
+# sql sorguları
+
+-- world_boundaries katmanının sınırlarında 1 derecelik gridler oluşturma
+
+`create table grid1 as (SELECT (ST_SquareGrid(1, ST_Transform(geom,4326))).* FROM world_boundaries)`
 
 alter table grid1m add column z2022 float
 
