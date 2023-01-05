@@ -9,6 +9,8 @@ osgeo4w shell qgis kurulumu ile birlikte kurulur.
 
 # dbeaver kurulumu
 
+https://dbeaver.io/download/  adresinden indirilip kurulum yapılır.
+
 # raster2psql  ile Nasıl raster veri import edilir?
 
 raster2psql in bulunduğu dizinde cmd çalıştırılır  (detaylı dökümantasyon için : https://postgis.net/docs/using_raster_dataman.html adresine bakabilirsiniz.)
