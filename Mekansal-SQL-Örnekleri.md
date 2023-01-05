@@ -30,21 +30,21 @@ ogr2ogr -f "PostgreSQL" PG:"host=localhost user=user_1 password=***** dbname=pos
 
 # sql sorguları
 
-##  world_boundaries katmanının sınırlarında 1 derecelik gridler oluşturma
+*  world_boundaries katmanının sınırlarında 1 derecelik gridler oluşturma
 
 `create table grid1 as (SELECT (ST_SquareGrid(1, ST_Transform(geom,4326))).* FROM world_boundaries)`
 
-##  grid1  tablosunda float tipinde  zvalue kolonu oluşturma
+*  grid1  tablosunda float tipinde  zvalue kolonu oluşturma
 
 `alter table grid1m add column zvalue float`
 
-##  geometri kolonu için index oluşturma 
+*   geometri kolonu için index oluşturma 
 
 `CREATE INDEX geom_geom_idx
   ON grid1m
   USING GIST (geom);`
   
-## grid merkez noktaları ile kesişen raster pixel değerlerini zvalue kolonuna yazdırma
+* grid merkez noktaları ile kesişen raster pixel değerlerini zvalue kolonuna yazdırma
 
 `with t as (select st_centroid(geom) gg from grid1m gm  )
 update grid1m   set z2022=  ST_Value(b.rast , 1, a.gg) 
