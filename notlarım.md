@@ -17,7 +17,7 @@ komutu çalıştırılır.
 
 detaylı dökümantasyon için : https://gdal.org/programs/ogr2ogr.html
 
-
+ogr2ogr -f "PostgreSQL" PG:"host=localhost user=user_1 password=***** dbname=postgres" world_boundaries.shp
 
 
 
