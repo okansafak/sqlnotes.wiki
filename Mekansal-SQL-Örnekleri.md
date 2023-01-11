@@ -25,7 +25,8 @@ komutu çalıştırılır.
 detaylı dökümantasyon için : https://gdal.org/programs/ogr2ogr.html
 
 osgeo4w shell çalıştırılır
-ogr2ogr -f "PostgreSQL" PG:"host=localhost user=user_1 password=***** dbname=postgres" world_boundaries.shp
+
+`ogr2ogr -f "PostgreSQL" PG:"host=localhost user=user_1 password=***** dbname=postgres" world_boundaries.shp`
 
 
 # sql sorguları
