@@ -15,7 +15,7 @@ https://dbeaver.io/download/  adresinden indirilip kurulum yapılır.
 
 raster2psql in bulunduğu dizinde cmd çalıştırılır  (detaylı dökümantasyon için : https://postgis.net/docs/using_raster_dataman.html adresine bakabilirsiniz.)
 
-`raster2pgsql -I -s 4326 -t 200X200 "D:\sample.tif" public.sample | psql -U postgres -d postgres -h localhost -p 5432 `
+`raster2pgsql -I -s 4326 -t 200X200 "D:\sample.tif" public.sample | psql -U postgres -d postgres -h localhost -p 5432  -nlt PROMOTE_TO_MULTI`
 
 komutu çalıştırılır.
 
