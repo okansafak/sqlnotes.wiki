@@ -2,6 +2,10 @@
 
 https://www.postgresql.org/download/ adresinden postgresql indirilir ve kurulur. mekansal veri tabanı işlemleri için postgis eklentisi kurulumu yapılır.
 
+aşağıdaki eklentiler kurulur. 
+CREATE EXTENSION postgis;
+CREATE EXTENSION postgis_raster;
+
 # qgis kurulumu
 
 https://www.qgis.org/en/site/forusers/download.html adresinde qgis indirilip kurulur. 
